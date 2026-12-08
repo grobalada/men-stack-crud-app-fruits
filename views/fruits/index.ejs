@@ -10,10 +10,15 @@
     <%-include('../partials/nav.ejs')%>
     <h1>All Fruits</h1>
     
+    <%if (fruits.length === 0) {%>
+        <p>No fruits yet. <a href="/fruits/new">Add your first fruit!</a></p>
+    <%}%>
+
     <div class="fruit-grid">
         <%fruits.forEach((fruit) => {%>
             <article class="fruit-card">
-                <h2><%=fruit.name%></h2>
+                <a href="/fruits/<%=fruit._id%>"><%=fruit.name%></a>
+                <p><%=fruit._id%></p>
                 <img src="<%=fruit.image%>" alt="<%=fruit.name%>">
             </article>
         <%})%>
