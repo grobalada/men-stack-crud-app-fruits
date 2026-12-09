@@ -20,7 +20,12 @@
         <p>This fruit is not ready to eat yet.</p>
     <%}%>
     <br>
-    <%=foundFruit._id%>
+    <a href="/fruits/<%=foundFruit._id%>/edit">Edit Form</a>
+    <br>
+    <br>
+    <form action="/fruits/<%=foundFruit._id%>?_method=DELETE" method="POST">
+        <button class="delete-button" type="submit">DELETE</button>
+    </form>
     <br>
     <br>
     <a href="/fruits">Back to All Fruits</a>
